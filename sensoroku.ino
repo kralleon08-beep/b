@@ -27,9 +27,7 @@ int sensoroku() {
   }
 
   if (cizgivar == 0) {
-    if (sondeger < 3000)  return 0;
-    if (sondeger > 4000)  return 7000;
-    if (sondeger > 3000 && sondeger < 4000) return 3500;
+    return 3500;
   }
 
   ortalama = ortalama * 1000;

@@ -6,7 +6,7 @@ void degerokuma(){
            Serial.print(sensordegeri[i]);  
            Serial.print("  "); 
             }
-        Serial.println(gidilenyol); 
+        Serial.println();
         delay(50);
         }
 void kalibrasyonoku(){
