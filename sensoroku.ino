@@ -27,6 +27,8 @@ int sensoroku() {
   }
 
   if (cizgivar == 0) {
+    if (sondeger < 1500)  return 0;
+    if (sondeger > 5500)  return 7000;
     return 3500;
   }
 

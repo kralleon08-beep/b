@@ -20,7 +20,7 @@
 #define LED2 8
 
 // Değişken tanımlamaları
-float Kp = 0.03;          float Kd = 1.5;     float Ki = 0.00001;
+float Kp = 0.07;          float Kd = 2.0;     float Ki = 0.00001;
 int sensormin[8];         int sensormax[8];   int sensordegeri[8]; int sensordegerix[8];
 int sonhata = 0;          unsigned int pozisyon = 3500;
 int tanpon = 0;           int sagmotorpwm = 0; int solmotorpwm = 0;
@@ -57,13 +57,13 @@ void loop() {
   while (digitalRead(MZ80) == LOW) {
     frenle(1);
   }
-  tanpon = 0;
 
   if (cizgisayisi == 2) {
     frenle(1000);
   }
   pozisyon = sensoroku();
   hata = pozisyon - 3500;
+  tanpon = -abs(hata) / 25;
   integral += hata;
   int duzeltmehizi = Kp * hata + Kd * (hata - sonhata) + Ki * integral;
   sonhata = hata;
